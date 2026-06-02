@@ -3,6 +3,7 @@ import gio100Image from "../assets/gio_100_dump.jpeg";
 import lukeTpIssueImage from "../assets/luke_empty_toilet_paper_issue.jpeg";
 import jdToiletSiteImage from "../assets/jd_toilet_site.jpg";
 import buddyTheElfJdImage from "../assets/buddy_the_elf_jd.jpeg";
+import ethanRooftopViewsImage from "../assets/ethan_rooftop_views.jpeg";
 import "./News.css";
 
 // Stats for the Gio 100 article — fixed as of February 12, 2026 (do not update)
@@ -19,6 +20,74 @@ function News({ user, onBack }) {
   const gioStats = GIO_100_ARTICLE_STATS_AS_OF_FEB_12;
 
   const articles = [
+    {
+      id: "ethan-roof-restroom-emergency",
+      title: "🏃 Ethan Survives Dawn Run, Roof Restroom, and 19-Wipe Explosive",
+      author: "Dump Tracker News",
+      date: "May 28, 2026",
+      content: (
+        <article className="news-article-body">
+          <p>
+            What began as a routine pre-dawn five-mile run with the boys ended
+            in one of the most harrowing bathroom missions ever logged on Dump
+            Tracker. <strong>Ethan</strong> entered the morning with a supply
+            crisis already brewing: he had run out of toilet paper the night
+            before, and the store would not open until 9 a.m.
+          </p>
+          <p>
+            For Ethan, the math is simple and unforgiving — he has to go before
+            every run, or it will come during. He knew before leaving that a
+            pre-run visit was not in the cards. Still, he laced up and hit the
+            pavement at the crack of dawn, committed to finishing five miles
+            and dealing with the consequences at home with paper towels as a
+            backup plan.
+          </p>
+          <p>
+            Halfway through the run, the situation turned critical. Ethan could
+            feel it brewing and briefly considered hunting down a public
+            restroom mid-route. He chose to persevere instead, banking on his
+            own bathroom being the finish line. He completed the full five
+            miles, then biked the final mile home. As he drew near his building,
+            his body already knew relief was close — in Ethan's words, he was{" "}
+            <strong>"connecting to the Bluetooth toilet"</strong>: not actual
+            tech, but that gut-level signal that you're almost home and the
+            process wants to start. He was still holding the line, barely.
+          </p>
+          <p>
+            Upon reaching his building, a last-minute tactical pivot changed
+            everything: Ethan remembered there is a public restroom on the
+            roof. He took the elevator up with the clock running out.
+          </p>
+          <p>
+            The men's room was the first stop. No toilet paper. The women's
+            room, fully stocked. Ethan barely made it to the bowl — dripping in
+            sweat, still fighting to get his shorts down — and in the chaos, the
+            bathroom light never turned on. He completed the mission in total
+            darkness.
+          </p>
+          <p>
+            The log tells the rest: a <strong>new location</strong>, classified
+            as an <strong>explosive dump</strong>, with a staggering{" "}
+            <strong>19 wipes</strong>.
+          </p>
+          <figure className="news-article-figure">
+            <img
+              src={ethanRooftopViewsImage}
+              alt="Ethan's final rooftop view after the morning emergency"
+            />
+            <figcaption>
+              Ethan's final rooftop view — where he stretched afterward to get
+              his day started.
+            </figcaption>
+          </figure>
+          <p>
+            Hands washed, Ethan took in the skyline from the roof and got his
+            day started — a man who had stared down a dawn run, an empty roll,
+            and a dark rooftop bathroom, and still came out the other side.
+          </p>
+        </article>
+      ),
+    },
     {
       id: "jd-record-setting-7-dump-day",
       title: "🔥 JD Sets New Standard With Legendary 7-Dump Day",
