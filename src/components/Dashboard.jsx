@@ -1,11 +1,35 @@
 import { useState, useEffect } from 'react'
 import { supabase } from '../supabase'
 import { addressesMatch } from '../utils/addressMatch'
+import { etDateParts } from '../utils/yearReview'
 import LocationCalendar from './LocationCalendar'
 import LocationDataModal from './LocationDataModal'
 import './Dashboard.css'
 
-function Dashboard({ user, onNavigateToSettings, onNavigateToLeaderboard, onNavigateToNews, onNavigateToNotifications }) {
+const REVIEW_ANNOUNCEMENT_KEY = 'dt_review_2026_seen'
+
+function reviewAnnouncementSeen(userId) {
+  try {
+    return localStorage.getItem(`${REVIEW_ANNOUNCEMENT_KEY}:${userId}`) === '1'
+  } catch {
+    return true
+  }
+}
+
+function markReviewAnnouncementSeen(userId) {
+  try {
+    localStorage.setItem(`${REVIEW_ANNOUNCEMENT_KEY}:${userId}`, '1')
+  } catch {
+    // Storage can be blocked; the notice still closes for this visit.
+  }
+}
+
+function reviewAnnouncementClosed(now = new Date()) {
+  const today = etDateParts(now)
+  return today.year > 2027 || (today.year === 2027 && (today.month > 1 || today.day > 1))
+}
+
+function Dashboard({ user, onNavigateToSettings, onNavigateToLeaderboard, onNavigateToNews, onNavigateToNotifications, onNavigateToYearReview }) {
   const [locations, setLocations] = useState([])
   const [newLocation, setNewLocation] = useState('')
   const [loading, setLoading] = useState(true)
@@ -31,11 +55,17 @@ function Dashboard({ user, onNavigateToSettings, onNavigateToLeaderboard, onNavi
   const [pendingNewLocation, setPendingNewLocation] = useState(null) // { location_name, address?, latitude?, longitude?, location_data_provided?, location_data_declined? } - no DB write until dump type submitted
   const [showDuplicateAddressModal, setShowDuplicateAddressModal] = useState(false)
   const [duplicateAddressExistingName, setDuplicateAddressExistingName] = useState('')
+  const [showReviewAnnouncement, setShowReviewAnnouncement] = useState(false)
 
   useEffect(() => {
     ensureUserExists()
     fetchUserLocationTrackingOptIn()
   }, [user])
+
+  useEffect(() => {
+    if (!user?.id || reviewAnnouncementClosed() || reviewAnnouncementSeen(user.id)) return
+    setShowReviewAnnouncement(true)
+  }, [user?.id])
 
   const ensureUserExists = async () => {
     try {
@@ -593,6 +623,17 @@ function Dashboard({ user, onNavigateToSettings, onNavigateToLeaderboard, onNavi
     await supabase.auth.signOut()
   }
 
+  const dismissReviewAnnouncement = () => {
+    markReviewAnnouncementSeen(user.id)
+    setShowReviewAnnouncement(false)
+  }
+
+  const openYearReview = () => {
+    markReviewAnnouncementSeen(user.id)
+    setShowReviewAnnouncement(false)
+    onNavigateToYearReview()
+  }
+
   const searchQ = searchQuery.trim().toLowerCase()
   const filteredLocations = searchQ
     ? locations.filter((loc) => loc.location_name.toLowerCase().includes(searchQ))
@@ -614,6 +655,9 @@ function Dashboard({ user, onNavigateToSettings, onNavigateToLeaderboard, onNavi
           <h1>Dump Tracker 2026</h1>
         </div>
         <div className="header-actions">
+          <button onClick={openYearReview} className="review-button" title="2026 Dump In Review">
+            🌍
+          </button>
           <button onClick={onNavigateToLeaderboard} className="leaderboard-button" title="Leaderboard">
             🏆
           </button>
@@ -834,6 +878,40 @@ function Dashboard({ user, onNavigateToSettings, onNavigateToLeaderboard, onNavi
                 OK
               </button>
             </div>
+          </div>
+        </div>
+      )}
+
+      {showReviewAnnouncement && (
+        <div
+          className="review-announcement-overlay"
+          onClick={dismissReviewAnnouncement}
+        >
+          <div
+            className="review-announcement"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="review-announcement-title"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="modal-close"
+              onClick={dismissReviewAnnouncement}
+              aria-label="Close"
+            >
+              ×
+            </button>
+            <div className="review-announcement-icon" aria-hidden="true">🌍</div>
+            <h2 id="review-announcement-title">Dump in Review 2026 is now live</h2>
+            <p>Click the globe icon to see your dump in review.</p>
+            <button
+              type="button"
+              className="duplicate-modal-btn duplicate-modal-btn-primary"
+              onClick={openYearReview}
+            >
+              Take me there
+            </button>
           </div>
         </div>
       )}

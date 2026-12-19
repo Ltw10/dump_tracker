@@ -11,6 +11,7 @@ A simple web app to track bathroom visits by location name. Add custom locations
 - **Dump types** (per log): Classic, Ghost Wipe 👻, Messy 💩, Liquid 💧, Explosive 💣 — chosen when adding or incrementing
 - **Calendar** view per location to see history and counts by day
 - **Optional location data** (address or GPS) per location when opted in
+- **2026 Dump In Review**: A walk through your year — total, a personality based on your top non-classic specialty, top location, furthest dumps on a map, the shape of the year, peak day, streak, and wipes — with a saveable image for each screen
 - **Leaderboard** (opt-in): Total dumps, plus specialty leaderboards (ghost wipes, messy, liquid, explosive)
 - **Notifications** (opt-in): Feed of milestones (e.g. first dump at location, 50/100/150… at a location, specialty and total milestones, single-day record) with filters and pagination
 - **News** and **Settings** (leaderboard opt-in, location tracking opt-in, name)
@@ -91,7 +92,10 @@ The app will be available at `http://localhost:5173` (or the port Vite assigns).
 5. **News**  
    In-app news/announcements.
 
-6. **Settings**  
+6. **2026 Dump In Review**  
+   The first time you open the dashboard on a device, a note says Dump in Review 2026 is live. **Take me there** opens the review. Closing the note remembers that on this device, so it does not appear again. After January 1, 2027 (Eastern Time) the note does not appear. Open the review from the globe button. It walks through your 2026 logs (Eastern Time, same as the rest of the app): total, a personality taken from whichever specialty you logged most (Ghost Wipe, Messy, Liquid, or Explosive — Classic never wins the title), your top location, the two places you used least, and your distinct locations, the longest distance between two dumps that have coordinates (“Dump around the globe,” with the location name, city, and a map), busiest month, biggest day, streak, and wipes. Each screen can save an image of that card, cropped so the card fills the picture: a phone or tablet opens the share sheet, which includes saving the picture, and a computer downloads the file. The title stays **2026 Dump In Review** while the year is still going. The map uses saved coordinates, and looks up a point for street addresses that don’t have one. The card shows the location name and city, not the street.
+
+7. **Settings**  
    Set first/last name, leaderboard (and notifications) opt-in, and location tracking opt-in.
 
 ## Database Schema
@@ -221,12 +225,19 @@ dump_tracker/
 │   │   ├── Notifications.css
 │   │   ├── News.jsx
 │   │   ├── News.css
+│   │   ├── YearInReview.jsx     # 2026 Dump In Review story
+│   │   ├── YearInReview.css
 │   │   ├── Settings.jsx
 │   │   ├── Settings.css
 │   │   ├── LoginForm.jsx        # Login, register, password reset
 │   │   └── LoginForm.css
-│   ├── App.jsx                 # View state (dashboard/settings/leaderboard/news/notifications)
+│   ├── App.jsx                 # View state (dashboard/settings/leaderboard/news/notifications/year review)
 │   ├── App.css
+│   ├── utils/
+│   │   ├── addressMatch.js      # Duplicate-address comparison
+│   │   ├── yearReview.js        # Year stats, personality, furthest pair
+│   │   ├── dumpMap.js           # Shareable map for the two furthest dumps
+│   │   └── shareCard.js         # Saved card image
 │   ├── supabase.js             # Supabase client
 │   ├── main.jsx
 │   └── index.css
